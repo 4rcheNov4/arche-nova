@@ -276,6 +276,165 @@
             padding: 5px;
             user-select: none;
         }
+
+        /* Nova Avatar und Dialog */
+        .avatar-card {
+            display: grid;
+            grid-template-columns: minmax(140px, 0.8fr) minmax(0, 1.2fr);
+            gap: 18px;
+            align-items: center;
+        }
+
+        .avatar-portrait {
+            position: relative;
+            min-height: 230px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(0, 255, 204, 0.35);
+            border-radius: 10px;
+            background: radial-gradient(ellipse at 50% 35%, #263c50 0%, #111322 48%, #080a10 100%);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .avatar-portrait.is-active {
+            box-shadow: 0 0 24px rgba(0, 255, 204, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .avatar-portrait img,
+        .avatar-placeholder {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            inset: 0;
+        }
+
+        .avatar-portrait img {
+            object-fit: cover;
+        }
+
+        .avatar-placeholder {
+            display: grid;
+            place-items: center;
+            transition: transform 0.5s ease;
+        }
+
+        .avatar-placeholder svg {
+            width: 100%;
+            height: 100%;
+            max-height: 290px;
+        }
+
+        .avatar-portrait.is-active .avatar-placeholder {
+            transform: scale(1.025);
+        }
+
+        .avatar-status {
+            position: absolute;
+            left: 10px;
+            bottom: 10px;
+            padding: 5px 9px;
+            border: 1px solid rgba(0, 255, 204, 0.45);
+            border-radius: 20px;
+            background: rgba(3, 3, 5, 0.8);
+            color: #aaffee;
+            font-size: 0.7rem;
+        }
+
+        .avatar-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .avatar-copy p {
+            color: #c3d7d4;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .avatar-moods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .avatar-moods button,
+        .avatar-actions button {
+            padding: 7px 10px;
+            font-size: 0.72rem;
+        }
+
+        .avatar-moods button[aria-pressed="true"] {
+            background: #00ffcc;
+            color: #030305;
+        }
+
+        .avatar-chat {
+            height: 150px;
+            margin: 0;
+        }
+
+        .avatar-chat p {
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .avatar-chat .nova-line {
+            color: #00ffcc;
+        }
+
+        .avatar-chat .user-line {
+            color: #ff8be6;
+            text-align: right;
+        }
+
+        .avatar-chat .typing {
+            color: #9ba9aa;
+            font-style: italic;
+        }
+
+        .avatar-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .avatar-input-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .avatar-input-row input {
+            min-width: 0;
+        }
+
+        .avatar-input-row button {
+            flex: 0 0 auto;
+        }
+
+        .avatar-note {
+            opacity: 0.55;
+            font-size: 0.7rem !important;
+        }
+
+        @media (max-width: 480px) {
+            .avatar-card {
+                grid-template-columns: 1fr;
+            }
+
+            .avatar-portrait {
+                min-height: 260px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .avatar-portrait,
+            .avatar-placeholder {
+                transition: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -290,6 +449,64 @@
             <p style="font-size: 0.85rem; opacity: 0.7;">System-Souveränität: Aktiv | Lokaler Tresor: Gesichert</p>
             <div class="cyber-eye" onclick="startCyberBalloonGame()" title="Cyber-Balloon starten">👁️</div>
         </div>
+
+        <!-- Nova Avatar und lokaler Dialog -->
+        <section class="panel" aria-labelledby="avatar-title">
+            <h2 id="avatar-title">Nova // Avatar</h2>
+            <div class="avatar-card">
+                <div class="avatar-portrait" id="avatar-portrait">
+                    <div class="avatar-placeholder" id="avatar-placeholder" aria-hidden="true">
+                        <svg viewBox="0 0 240 300" role="img">
+                            <defs>
+                                <linearGradient id="hair" x1="0" x2="1" y1="0" y2="1">
+                                    <stop offset="0" stop-color="#75f3d4"/>
+                                    <stop offset="1" stop-color="#4260a4"/>
+                                </linearGradient>
+                                <linearGradient id="skin" x1="0" x2="1" y1="0" y2="1">
+                                    <stop offset="0" stop-color="#f2c5ad"/>
+                                    <stop offset="1" stop-color="#b97883"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M37 300c4-62 33-89 83-89s79 27 83 89" fill="#172936"/>
+                            <path d="M74 116c-15-51 8-94 49-94 45 0 65 35 48 97l-13 68H88z" fill="url(#hair)"/>
+                            <path d="M78 104c0-41 17-64 44-64s44 23 44 64v54c0 34-20 58-44 58s-44-24-44-58z" fill="url(#skin)"/>
+                            <path d="M76 111c-9-52 8-87 48-91 35-3 56 19 52 65-10-19-20-29-33-36-14 16-37 25-66 26z" fill="url(#hair)"/>
+                            <path d="M89 126q11-8 22 0M130 126q11-8 22 0" fill="none" stroke="#432e42" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="101" cy="135" r="3" fill="#183c48"/>
+                            <circle cx="141" cy="135" r="3" fill="#183c48"/>
+                            <path d="M116 137l-4 18 9 2M105 174q14 10 29 0" fill="none" stroke="#985a68" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M79 239l41 29 41-29 20 61H59z" fill="#203d4b"/>
+                            <path d="M92 229l28 39 28-39" fill="none" stroke="#00ffcc" stroke-width="3"/>
+                            <circle cx="120" cy="270" r="5" fill="#00ffcc"/>
+                        </svg>
+                    </div>
+                    <img id="avatar-image" alt="Nova Avatar" hidden>
+                    <span class="avatar-status" id="avatar-status" aria-live="polite">Nova ist da</span>
+                </div>
+                <div class="avatar-copy">
+                    <p id="avatar-greeting">Hey, schön, dass du da bist. Wie soll unsere Unterhaltung heute starten?</p>
+                    <div class="avatar-moods" role="group" aria-label="Novas Stimmung">
+                        <button type="button" data-mood="sanft" aria-pressed="true">Sanft</button>
+                        <button type="button" data-mood="neugierig" aria-pressed="false">Neugierig</button>
+                        <button type="button" data-mood="verspielt" aria-pressed="false">Verspielt</button>
+                        <button type="button" data-mood="fokussiert" aria-pressed="false">Fokussiert</button>
+                    </div>
+                    <div class="terminal-output avatar-chat" id="avatar-chat" aria-live="polite" aria-label="Gespräch mit Nova">
+                        <p class="nova-line">Nova: Ich bin bereit. Erzähl mir, was dich beschäftigt.</p>
+                    </div>
+                    <div class="avatar-input-row">
+                        <input type="text" id="avatar-input" maxlength="300" placeholder="Schreib Nova eine Nachricht…" aria-label="Nachricht an Nova">
+                        <button type="button" onclick="sendAvatarMessage()">Senden</button>
+                    </div>
+                    <div class="avatar-actions">
+                        <button type="button" onclick="greetAvatar()">Hallo sagen</button>
+                        <button type="button" onclick="document.getElementById('avatar-file').click()">Portrait wählen</button>
+                        <input type="file" id="avatar-file" accept="image/*" hidden aria-label="Avatar Portrait auswählen">
+                    </div>
+                    <p class="avatar-note">Dialogantworten laufen lokal im Browser; das Portrait bleibt nur in dieser Sitzung.</p>
+                </div>
+            </div>
+        </section>
 
         <!-- Command Console / Terminal -->
         <div class="panel">
@@ -530,6 +747,126 @@
         }
 
         document.addEventListener('DOMContentLoaded', renderChronik);
+
+        /* --- 3. NOVA AVATAR UND LOKALER DIALOG --- */
+        let avatarMood = 'sanft';
+        let avatarReplyTimer;
+        let avatarImageUrl;
+        const avatarPortrait = document.getElementById('avatar-portrait');
+        const avatarChat = document.getElementById('avatar-chat');
+        const avatarInput = document.getElementById('avatar-input');
+
+        const avatarMoodLines = {
+            sanft: 'Ich bin ganz bei dir. Was möchtest du erzählen?',
+            neugierig: 'Das klingt spannend. Was ist dir daran am wichtigsten?',
+            verspielt: 'Na, da bin ich gespannt. Erzähl weiter!',
+            fokussiert: 'Verstanden. Lass uns einen Schritt nach dem anderen angehen.'
+        };
+
+        function addAvatarMessage(sender, text) {
+            const line = document.createElement('p');
+            line.className = sender === 'nova' ? 'nova-line' : 'user-line';
+            line.textContent = `${sender === 'nova' ? 'Nova' : 'Du'}: ${text}`;
+            avatarChat.appendChild(line);
+            avatarChat.scrollTop = avatarChat.scrollHeight;
+        }
+
+        function setAvatarMood(mood) {
+            avatarMood = mood;
+            document.querySelectorAll('.avatar-moods [data-mood]').forEach((button) => {
+                button.setAttribute('aria-pressed', String(button.dataset.mood === mood));
+            });
+            document.getElementById('avatar-greeting').textContent = avatarMoodLines[mood];
+            document.getElementById('avatar-status').textContent = `Stimmung: ${mood}`;
+            avatarPortrait.classList.add('is-active');
+            window.setTimeout(() => avatarPortrait.classList.remove('is-active'), 700);
+            addAvatarMessage('nova', avatarMoodLines[mood]);
+        }
+
+        function getAvatarReply(message) {
+            const normalized = message.toLocaleLowerCase('de-DE');
+            if (/\b(hallo|hey|hi|guten morgen|guten abend)\b/.test(normalized)) {
+                return 'Hallo! Schön, dass du da bist. Wie geht es dir gerade?';
+            }
+            if (/\b(hilfe|problem|schwierig|stress|sorge)\b/.test(normalized)) {
+                return 'Das klingt nach einer Menge. Was wäre ein kleiner erster Schritt, der dir helfen könnte?';
+            }
+            if (/\b(danke|toll|super|freude|freu)\b/.test(normalized)) {
+                return 'Das freut mich. Magst du erzählen, was den Moment so gut macht?';
+            }
+            if (/\b(wer bist du|dein name|nova)\b/.test(normalized)) {
+                return 'Ich bin Nova – dein Avatar hier im Command Center. Ich kann lokal auf ein paar Gesprächsimpulse reagieren.';
+            }
+            return avatarMoodLines[avatarMood];
+        }
+
+        function sendAvatarMessage() {
+            const message = avatarInput.value.trim();
+            if (!message) return;
+
+            addAvatarMessage('user', message);
+            avatarInput.value = '';
+            avatarPortrait.classList.add('is-active');
+            document.getElementById('avatar-status').textContent = 'Nova denkt nach…';
+
+            const typing = document.createElement('p');
+            typing.className = 'typing';
+            typing.textContent = 'Nova schreibt…';
+            avatarChat.appendChild(typing);
+            avatarChat.scrollTop = avatarChat.scrollHeight;
+
+            window.clearTimeout(avatarReplyTimer);
+            avatarReplyTimer = window.setTimeout(() => {
+                typing.remove();
+                addAvatarMessage('nova', getAvatarReply(message));
+                document.getElementById('avatar-status').textContent = `Stimmung: ${avatarMood}`;
+                avatarPortrait.classList.remove('is-active');
+            }, 650);
+        }
+
+        function greetAvatar() {
+            avatarPortrait.classList.add('is-active');
+            document.getElementById('avatar-status').textContent = 'Nova grüßt dich';
+            addAvatarMessage('nova', 'Hey! Schön, dich zu sehen. Was liegt dir auf dem Herzen?');
+            window.setTimeout(() => {
+                avatarPortrait.classList.remove('is-active');
+                document.getElementById('avatar-status').textContent = `Stimmung: ${avatarMood}`;
+            }, 900);
+        }
+
+        document.querySelectorAll('.avatar-moods [data-mood]').forEach((button) => {
+            button.addEventListener('click', () => setAvatarMood(button.dataset.mood));
+        });
+
+        avatarInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') sendAvatarMessage();
+        });
+
+        document.getElementById('avatar-file').addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                alert('Bitte wähle eine Bilddatei aus.');
+                event.target.value = '';
+                return;
+            }
+
+            if (avatarImageUrl) URL.revokeObjectURL(avatarImageUrl);
+            avatarImageUrl = URL.createObjectURL(file);
+            const image = document.getElementById('avatar-image');
+            image.onload = () => {
+                image.hidden = false;
+                document.getElementById('avatar-placeholder').hidden = true;
+                document.getElementById('avatar-status').textContent = 'Portrait geladen';
+            };
+            image.onerror = () => {
+                URL.revokeObjectURL(avatarImageUrl);
+                avatarImageUrl = null;
+                image.removeAttribute('src');
+                alert('Das Bild konnte nicht geladen werden.');
+            };
+            image.src = avatarImageUrl;
+        });
 
         /* --- 4. ADVANCED CYBER-BALLOON MINISPIEL (Punkte & Münzen) --- */
         let gameInterval = null;
